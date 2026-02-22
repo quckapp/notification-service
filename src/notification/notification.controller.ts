@@ -25,7 +25,7 @@ export class NotificationController {
   @Post()
   @ApiOperation({ summary: 'Send a notification' })
   @ApiResponse({ status: 201, type: NotificationResponseDto })
-  async send(@Body() dto: SendNotificationDto): Promise<NotificationResponseDto> {
+  async send(@Body() dto: SendNotificationDto): Promise<NotificationResponseDto | null> {
     return this.notificationService.send(dto);
   }
 

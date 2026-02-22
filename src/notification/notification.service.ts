@@ -29,7 +29,7 @@ export class NotificationService {
     private readonly deviceService: DeviceService,
   ) {}
 
-  async send(dto: SendNotificationDto): Promise<NotificationResponseDto> {
+  async send(dto: SendNotificationDto): Promise<NotificationResponseDto | null> {
     // Check user preferences
     const canSend = await this.preferenceService.canSendNotification(
       dto.userId,
@@ -45,12 +45,22 @@ export class NotificationService {
     }
 
     const notification = this.notificationRepo.create({
-      ...dto,
+      userId: dto.userId,
+      workspaceId: dto.workspaceId,
+      type: dto.type,
+      title: dto.title,
+      body: dto.body,
+      data: dto.data,
+      priority: dto.priority,
+      category: dto.category,
+      actionUrl: dto.actionUrl,
+      imageUrl: dto.imageUrl,
+      templateId: dto.templateId,
       status: dto.scheduledAt
         ? NotificationStatus.PENDING
         : NotificationStatus.QUEUED,
-      scheduledAt: dto.scheduledAt ? new Date(dto.scheduledAt) : null,
-      expiresAt: dto.expiresAt ? new Date(dto.expiresAt) : null,
+      scheduledAt: dto.scheduledAt ? new Date(dto.scheduledAt) : undefined,
+      expiresAt: dto.expiresAt ? new Date(dto.expiresAt) : undefined,
     });
 
     await this.notificationRepo.save(notification);

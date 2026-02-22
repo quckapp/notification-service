@@ -7,6 +7,7 @@ import { NotificationModule } from './notification/notification.module';
 import { TemplateModule } from './template/template.module';
 import { DeviceModule } from './device/device.module';
 import { PreferenceModule } from './preference/preference.module';
+import { HealthModule } from './health/health.module';
 
 @Module({
   imports: [
@@ -35,6 +36,7 @@ import { PreferenceModule } from './preference/preference.module';
         redis: {
           host: configService.get('REDIS_HOST', 'localhost'),
           port: configService.get('REDIS_PORT', 6379),
+          password: configService.get('REDIS_PASSWORD', undefined),
         },
       }),
       inject: [ConfigService],
@@ -44,6 +46,7 @@ import { PreferenceModule } from './preference/preference.module';
     TemplateModule,
     DeviceModule,
     PreferenceModule,
+    HealthModule,
   ],
 })
 export class AppModule {}

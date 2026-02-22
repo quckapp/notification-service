@@ -31,8 +31,8 @@ export class PreferenceController {
   @ApiOperation({ summary: 'Update notification preferences' })
   async updatePreferences(
     @Param('userId', ParseUUIDPipe) userId: string,
-    @Query('workspaceId') workspaceId: string | null,
     @Body() dto: UpdatePreferenceDto,
+    @Query('workspaceId') workspaceId?: string,
   ): Promise<NotificationPreference> {
     return this.preferenceService.updatePreferences(userId, workspaceId, dto);
   }

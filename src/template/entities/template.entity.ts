@@ -18,7 +18,7 @@ export class NotificationTemplate {
   name: string;
 
   @Column({ length: 255, nullable: true })
-  description: string;
+  description?: string;
 
   @Column({
     type: 'enum',
@@ -33,19 +33,19 @@ export class NotificationTemplate {
   bodyTemplate: string;
 
   @Column('text', { nullable: true })
-  htmlTemplate: string;
+  htmlTemplate?: string;
 
   @Column('jsonb', { nullable: true })
-  defaultData: Record<string, any>;
+  defaultData?: Record<string, any>;
 
   @Column({ length: 50, nullable: true })
-  category: string;
+  category?: string;
 
   @Column({ default: true })
   isActive: boolean;
 
   @Column('uuid', { nullable: true })
-  workspaceId: string;
+  workspaceId?: string;
 
   @CreateDateColumn()
   createdAt: Date;

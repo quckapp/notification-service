@@ -27,6 +27,15 @@ export class DeviceController {
     return this.deviceService.registerDevice({ ...dto, userId });
   }
 
+  @Get()
+  @ApiOperation({ summary: 'Get devices for current user' })
+  @ApiHeader({ name: 'X-User-Id', required: true })
+  async getMyDevices(
+    @Headers('X-User-Id') userId: string,
+  ): Promise<DeviceToken[]> {
+    return this.deviceService.getUserDevices(userId);
+  }
+
   @Get('user/:userId')
   @ApiOperation({ summary: 'Get user devices' })
   async getUserDevices(

@@ -18,7 +18,7 @@ export class NotificationPreference {
   userId: string;
 
   @Column('uuid', { nullable: true })
-  workspaceId: string;
+  workspaceId?: string;
 
   @Column({ default: true })
   pushEnabled: boolean;
@@ -54,7 +54,7 @@ export class NotificationPreference {
   muteAll: boolean;
 
   @Column({ nullable: true })
-  muteUntil: Date;
+  muteUntil?: Date;
 
   @Column({ length: 5, default: '09:00' })
   quietHoursStart: string;
@@ -69,7 +69,7 @@ export class NotificationPreference {
   timezone: string;
 
   @Column('simple-array', { nullable: true })
-  mutedChannels: string[];
+  mutedChannels?: string[];
 
   @CreateDateColumn()
   createdAt: Date;

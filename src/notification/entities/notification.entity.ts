@@ -42,7 +42,7 @@ export class Notification {
   userId: string;
 
   @Column('uuid', { nullable: true })
-  workspaceId: string;
+  workspaceId?: string;
 
   @Column({
     type: 'enum',
@@ -71,37 +71,37 @@ export class Notification {
   body: string;
 
   @Column('jsonb', { nullable: true })
-  data: Record<string, any>;
+  data?: Record<string, any>;
 
   @Column({ length: 100, nullable: true })
-  category: string;
+  category?: string;
 
   @Column({ length: 255, nullable: true })
-  actionUrl: string;
+  actionUrl?: string;
 
   @Column({ length: 255, nullable: true })
-  imageUrl: string;
+  imageUrl?: string;
 
   @Column('uuid', { nullable: true })
-  templateId: string;
+  templateId?: string;
 
   @Column({ nullable: true })
-  scheduledAt: Date;
+  scheduledAt?: Date;
 
   @Column({ nullable: true })
-  sentAt: Date;
+  sentAt?: Date;
 
   @Column({ nullable: true })
-  deliveredAt: Date;
+  deliveredAt?: Date;
 
   @Column({ nullable: true })
-  readAt: Date;
+  readAt?: Date;
 
   @Column({ nullable: true })
-  expiresAt: Date;
+  expiresAt?: Date;
 
   @Column({ length: 255, nullable: true })
-  errorMessage: string;
+  errorMessage?: string;
 
   @Column({ default: 0 })
   retryCount: number;
