@@ -64,7 +64,7 @@ export class PreferenceService {
     if (!preference) {
       preference = this.preferenceRepo.create({
         userId,
-        workspaceId,
+        workspaceId: workspaceId || undefined,
         ...dto,
       });
     } else {

@@ -42,6 +42,7 @@ import { HealthModule } from './health/health.module';
       inject: [ConfigService],
     }),
     ScheduleModule.forRoot(),
+    ProvidersModule,
     NotificationModule,
     TemplateModule,
     DeviceModule,
