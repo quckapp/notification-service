@@ -9,7 +9,7 @@ import (
 	"github.com/quickchat/notification-service/internal/config"
 	"github.com/quickchat/notification-service/internal/models"
 	"github.com/sirupsen/logrus"
-	"google.golang.org/api/option"
+	"google.golang.org/api/v1/option"
 )
 
 // FCMProvider implements push notifications via Firebase Cloud Messaging

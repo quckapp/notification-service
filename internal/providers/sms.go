@@ -8,7 +8,7 @@ import (
 	"github.com/quickchat/notification-service/internal/models"
 	"github.com/sirupsen/logrus"
 	"github.com/twilio/twilio-go"
-	twilioApi "github.com/twilio/twilio-go/rest/api/v2010"
+	twilioApi "github.com/twilio/twilio-go/rest/api/v1/010"
 )
 
 // SMSProvider implements SMS notifications via Twilio

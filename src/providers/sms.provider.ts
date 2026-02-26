@@ -2,7 +2,7 @@ import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as twilio from 'twilio';
 import type { Twilio } from 'twilio';
-import type { MessageInstance } from 'twilio/lib/rest/api/v2010/account/message';
+import type { MessageInstance } from 'twilio/lib/rest/api/v1/010/account/message';
 
 export interface SmsPayload {
   to: string;
